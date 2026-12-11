@@ -1,0 +1,8 @@
+[
+  {
+    "name": "gym-daily-report",
+    "cron": "0 18 * * *",
+    "handler": "dailyReportHandler",
+    "timezone": "Asia/Kolkata"
+  }
+]

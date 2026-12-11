@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Owner signs in and opens the protected dashboard",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "Google owner authentication",
+      "server-side owner role enforcement",
+      "owner dashboard access"
+    ],
+    "description": "Verifies the signed-in AppDeploy owner can reach the owner dashboard while owner routes remain protected.",
+    "steps": [
+      "Open the D-LAB FIT landing page while signed out",
+      "Choose the owner path and sign in with the AppDeploy app owner Google account",
+      "Open Members and Plans & settings"
+    ],
+    "expected": "The owner dashboard and owner pages load, and no member editing controls appear before owner authentication."
+  },
+  {
+    "name": "Owner creates a plan and a member with a derived end date",
+    "viewport": "desktop",
+    "covers": [
+      "plan creation",
+      "member creation and Gmail confirmation",
+      "fee snapshot from selected plan",
+      "end date calculation",
+      "audit log entries"
+    ],
+    "description": "Verifies the core owner workflow persists a plan and member using server-calculated membership values.",
+    "steps": [
+      "Sign in as the owner and create a plan named QA Monthly with a duration of 30 days and a fee of 1800 INR",
+      "Open New entry and enter a member name, a valid Gmail twice, a valid E.164 phone, the QA Monthly plan, and a start date",
+      "Save the member and open the audit log"
+    ],
+    "expected": "The member row shows the selected plan and fee, the end date is 30 days after the start date, and both plan and member changes appear in the audit log."
+  },
+  {
+    "name": "Member sees only the record matched to their Google email",
+    "viewport": "desktop",
+    "covers": [
+      "member Google authentication",
+      "verified-email record lookup",
+      "member data isolation",
+      "read-only member experience"
+    ],
+    "description": "Verifies a member sees their own membership details and no owner controls or other member records.",
+    "setup": [
+      "As the owner, create two member records with distinct Gmail addresses and different names and plans"
+    ],
+    "steps": [
+      "Sign out and sign in as Actor A using the first member's Google account",
+      "Review the membership page and try to open the owner dashboard route",
+      "Sign out and repeat as Actor B using the second member's Google account"
+    ],
+    "expected": "Each actor sees only the membership matching their verified Google email; neither sees owner controls or the other member's details."
+  },
+  {
+    "name": "Owner renewal and member deactivation are audited",
+    "viewport": "desktop",
+    "covers": [
+      "date-only renewal",
+      "member deactivation without deletion",
+      "old and new audit values",
+      "once-per-member-per-day reminder initiation",
+      "WhatsApp prefilled message",
+      "reminder recipient is the member phone, not owner contact"
+    ],
+    "description": "Verifies renewal extends membership dates without payment tracking and deactivation preserves history.",
+    "steps": [
+      "Sign in as owner and open a member whose plan is configured",
+      "Renew the membership and confirm its new end date",
+      "Set the owner's WhatsApp contact to a different number from the member's phone",
+      "Open the WhatsApp reminder for the member and try to open it a second time on the same day",
+      "Deactivate the member and open the audit log"
+    ],
+    "expected": "Renewal changes only the end date, deactivation retains the member record, and the audit log records each action. The reminder opens a chat to the member's phone, not the owner's WhatsApp number, only once per day. The owner must press Send in WhatsApp."
+  },
+  {
+    "name": "Member contacts the owner from a mobile screen",
+    "viewport": "mobile",
+    "covers": [
+      "responsive member page",
+      "owner phone link",
+      "WhatsApp contact link",
+      "member cannot edit plan or dates",
+      "date-based saved membership reports",
+      "daily 6 PM IST report email"
+    ],
+    "description": "Verifies a member can read their due date and use the configured owner contact options on mobile.",
+    "setup": [
+      "As the owner, configure E.164 phone and WhatsApp contact numbers and create a member record"
+    ],
+    "steps": [
+      "Sign in as the member on a mobile viewport",
+      "Review plan, joining date, renewal due date, and remaining days",
+      "Activate Call the owner and Message on WhatsApp links",
+      "Open Reports and choose today's date"
+    ],
+    "expected": "The member sees their own read-only plan and due date with working tel and WhatsApp contact links. The owner report shows live daily totals, while a saved historical report appears after its scheduled run."
+  }
+]
